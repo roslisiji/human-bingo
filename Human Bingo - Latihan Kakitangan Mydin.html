@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Human Bingo - Latihan Kakitangan Mydin</title>
+<meta name="claude:search" content="Permainan Human Bingo tema gelap dalam Bahasa Melayu untuk latihan kakitangan dan aktiviti pecah ais. Setiap peserta mendapat kad 4x4 yang diacak, mencari rakan sekerja yang sepadan, menulis nama dan boleh menambah selfie, lalu melengkapkan satu barisan lurus. Sesuai dimainkan pada telefon bimbit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#131313;--card2:#1a1a1a;--line:#2a2a2a;--ink:#f5f5f5;--mute:#8b8b8b;--or:#f59e0b;--or-d:#3a2a08;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.35}
+button{font:inherit;color:inherit}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:18px 26px 60px}
+.side{position:absolute;top:210px;font-size:.62rem;letter-spacing:.3em;color:#555;font-weight:600;writing-mode:vertical-rl}
+.side.l{left:6px;transform:rotate(180deg)}.side.r{right:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.kicker{font-size:.68rem;font-weight:800;letter-spacing:.28em;color:var(--or);text-transform:uppercase}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.85rem;cursor:pointer}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+h1{margin:0;font-size:2.3rem;line-height:.95;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 span{color:var(--or)}
+.prog{text-align:right}
+.prog small{display:block;color:var(--mute);font-size:.7rem;font-weight:800;letter-spacing:.2em}
+.prog b{color:var(--or);font-size:1.15rem;font-weight:800}
+.sub{margin:8px 0 14px;color:var(--mute);font-size:.88rem}
+.bar{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+.ids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.fld{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;color:var(--mute)}
+.fld input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-weight:600;padding:13px 0;outline:0}
+.fld:focus-within{border-color:var(--or)}
+.banner{display:none;background:var(--or);color:#111;border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:1.5rem;margin-bottom:14px}
+.banner small{display:block;font-weight:600;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{position:relative;aspect-ratio:1/1.3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;background-size:cover;background-position:center}
+.cell .no{position:absolute;top:7px;left:9px;font-size:.62rem;color:var(--mute);font-weight:600}
+.cell .pl{position:absolute;top:6px;right:7px;font-size:.95rem;color:var(--mute)}
+.cell .tx{font-size:.7rem;font-weight:800;line-height:1.2;word-break:break-word}
+.cell.on{border-color:var(--or);background-color:var(--or-d)}
+.cell.on .pl{color:var(--or)}
+.cell.on .tx{position:absolute;left:0;right:0;top:26px;padding:0 5px;font-size:.58rem;font-weight:600;color:#cfcfcf}
+.cell .who{position:absolute;left:0;right:0;bottom:0;padding:6px 4px;background:rgba(0,0,0,.72);color:var(--or);font-size:.7rem;font-weight:800;word-break:break-word}
+.cell.on.nophoto .who{background:none;bottom:50%;transform:translateY(50%);font-size:.78rem}
+.cell.on.nophoto .tx{top:auto;bottom:6px}
+.cell.win{background-color:var(--or);border-color:var(--or)}
+.cell.win .who{color:#111}.cell.win .tx,.cell.win .no,.cell.win .pl{color:#111}
+.cell.win.nophoto .who{background:none}
+.foot{margin-top:18px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;color:var(--mute)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:20}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .in{max-width:520px;margin:0 auto}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;font-size:1.1rem}
+.badge{display:inline-block;background:var(--or-d);color:var(--or);border:1px solid #5b4210;border-radius:8px;padding:3px 10px;font-size:.72rem;font-weight:800;letter-spacing:.06em;margin-bottom:10px}
+.sheet h2{margin:0 40px 18px 0;font-size:1.35rem;font-weight:800}
+.lb{display:block;font-size:.82rem;font-weight:600;color:#bdbdbd;margin:0 0 8px}
+.lb em{font-style:normal;color:var(--mute);font-weight:400}.lb u{text-decoration:none;color:var(--or)}
+.drop{height:190px;border:1.5px dashed #3a3a3a;border-radius:18px;display:grid;place-items:center;text-align:center;background:#0e0e0e;background-size:cover;background-position:center;margin-bottom:12px}
+.drop .ic{width:54px;height:54px;border-radius:16px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--or);font-size:1.5rem;margin:0 auto 10px}
+.drop b{display:block;font-size:.9rem}.drop small{color:var(--mute);font-size:.75rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.src{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;background:var(--card2);border:1px solid var(--line)}
+.src{position:relative;overflow:hidden}.fi{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.src.p{background:var(--or-d);border-color:#5b4210;color:var(--or)}
+.sheet input.nm{width:100%;background:#0e0e0e;border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink);font:inherit;outline:0}
+.sheet input.nm:focus{border-color:var(--or)}
+.err{color:#ff7a5c;font-size:.85rem;min-height:1.3em;margin:6px 0 10px}
+.save{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:#111;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:1.05rem;cursor:pointer}
+.del{width:100%;margin-top:10px;background:none;border:0;color:var(--mute);padding:10px;cursor:pointer;font-weight:600}
+.rules li{margin-bottom:8px;color:#d0d0d0}
+.rules ul{padding-left:20px;margin:0 0 6px}
+.cf{display:none;margin-top:12px;color:var(--mute);font-size:.9rem}
+.cf .row{display:flex;gap:8px;margin-top:8px}
+.cf button{border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--card2)}
+.cf .y{background:var(--or);color:#111;border-color:var(--or)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side l">HUMAN BINGO</div><div class="side r">2026</div>
+  <div class="top">
+    <span class="kicker">Latihan Kakitangan Mydin</span>
+    <button class="pill" id="rb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Peraturan</button>
+  </div>
+  <div class="head">
+    <h1>Human <span>Bingo</span></h1>
+    <div class="prog"><small>PROGRES</small><b id="pg">0 / 16 Lengkap</b></div>
+  </div>
+  <p class="sub">Kenali rakan sekerja &amp; lengkapkan 1 barisan lurus!</p>
+  <div class="bar"><i id="bf"></i></div>
+  <div class="ids">
+    <label class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="me" placeholder="Nama anda" autocomplete="off"></label>
+    <label class="fld"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg><input id="gp" placeholder="Kumpulan" autocomplete="off"></label>
+  </div>
+  <div class="banner" id="banner">BINGO!<small id="bsub"></small></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    <button class="ghost" id="reset">Kad baharu</button>
+    <div class="cf" id="cf">Padam semua nama &amp; gambar, kemudian acak kad baharu?
+      <div class="row"><button class="y" id="yes">Ya, kad baharu</button><button id="no">Batal</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="sheet"><div class="in">
+    <button class="x" id="cl" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="badge" id="bd"></span>
+    <h2 id="st"></h2>
+    <span class="lb">Gambar / Selfie Bersama Rakan <em>(Pilihan)</em></span>
+    <div class="drop" id="drop">
+      <div id="dh"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><b>Ambil selfie atau pilih gambar</b><small>Gambar akan dipaparkan terus dalam petak</small></div>
+    </div>
+    <div class="two">
+      <label class="src p"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Ambil Selfie<input class="fi" type="file" id="f1" accept="image/*" capture="user"></label>
+      <label class="src"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>Dari Galeri<input class="fi" type="file" id="f2" accept="image/*"></label>
+    </div>
+    <label class="lb" for="nm">Nama Rakan Sekerja <u>*</u></label>
+    <input class="nm" id="nm" placeholder="Contoh: Aina (Cashier)" autocomplete="off">
+    <div class="err" id="err" role="alert"></div>
+    <button class="save" id="sv"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Simpan</button>
+    <button class="del" id="dl">Padam petak ini</button>
+  </div></div>
+</div>
+
+<div class="ov" id="ro">
+  <div class="sheet"><div class="in rules">
+    <button class="x" id="rc" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="badge">PERATURAN</span>
+    <h2>Cara bermain</h2>
+    <ul>
+      <li>Isi nama anda dan kumpulan di bahagian atas.</li>
+      <li>Ketik satu petak, kemudian cari rakan sekerja yang sepadan dengan kenyataan itu.</li>
+      <li>Taip nama rakan tersebut. Anda boleh tambah selfie bersama beliau.</li>
+      <li>Setiap nama hanya boleh digunakan 2 kali pada kad anda.</li>
+      <li>Lengkapkan 1 barisan lurus (baris, lajur atau pepenjuru), kemudian jerit BINGO!</li>
+    </ul>
+  </div></div>
+</div>
+
+<script>
+var POOL=["Pernah bekerja sebagai Cashier","Suka makan nasi lemak","Bekerja lebih 5 tahun","Pandai memasak","Pernah bekerja di cawangan lain","Suka menyanyi","Anak sulung","Pernah menerima penghargaan kerja","Berasal dari negeri lain","Boleh bertutur lebih dua bahasa","Minum kopi setiap hari","Mempunyai haiwan peliharaan","Gemar bersukan hujung minggu","Pernah menaiki kapal terbang","Suka makan pedas","Bangun sebelum jam 6 pagi","Pernah bertugas di bahagian stor","Boleh bermain alat muzik","Menggunakan tangan kiri","Suka menonton drama Korea","Lahir pada bulan yang sama dengan anda","Pernah mengikuti latihan kepimpinan","Gemar memancing","Pernah menang hadiah cabutan bertuah"];
+var N=16,cells=[],sel=-1,tmpImg="";
+var $=function(i){return document.getElementById(i)};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g," ")}
+function newCard(){cells=shuf(POOL).slice(0,N).map(function(t){return{t:t,n:"",img:""}});render()}
+function lines(){var L=[],r,c;for(r=0;r<4;r++)L.push([0,1,2,3].map(function(c){return r*4+c}));for(c=0;c<4;c++)L.push([0,1,2,3].map(function(r){return r*4+c}));L.push([0,5,10,15],[3,6,9,12]);return L}
+function render(){
+ var g=$("grid");g.innerHTML="";
+ var done=lines().filter(function(l){return l.every(function(i){return cells[i].n})}),win={};
+ done.forEach(function(l){l.forEach(function(i){win[i]=1})});
+ cells.forEach(function(c,i){
+  var b=document.createElement("button");
+  b.className="cell"+(c.n?" on":"")+(win[i]?" win":"")+(c.n&&!c.img?" nophoto":"");
+  if(c.img&&!win[i])b.style.backgroundImage="linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url("+c.img+")";
+  var h='<span class="no">'+(i+1)+'</span><span class="pl">'+(c.n?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>')+'</span><span class="tx"></span>';
+  b.innerHTML=h;b.querySelector(".tx").textContent=c.t;
+  if(c.n){var w=document.createElement("span");w.className="who";w.textContent=c.n;b.appendChild(w)}
+  b.setAttribute("aria-label","Petak "+(i+1)+": "+c.t+(c.n?", "+c.n:""));
+  b.onclick=function(){openSheet(i)};g.appendChild(b)});
+ var f=cells.filter(function(c){return c.n}).length;
+ $("pg").textContent=f+" / "+N+" Lengkap";$("bf").style.width=(f/N*100)+"%";
+ var bn=$("banner");if(done.length){bn.style.display="block";var nm=$("me").value.trim(),gp=$("gp").value.trim();$("bsub").textContent=(nm||"Peserta")+(gp?", Kumpulan "+gp:"")+": "+done.length+" barisan lengkap. Jerit sekarang!"}else bn.style.display="none"}
+function setDrop(src){var d=$("drop"),h=$("dh");if(src){d.style.backgroundImage="url("+src+")";h.style.display="none"}else{d.style.backgroundImage="";h.style.display="block"}}
+function openSheet(i){sel=i;tmpImg=cells[i].img;$("bd").textContent="PETAK #"+(i+1);$("st").textContent=cells[i].t;$("nm").value=cells[i].n;$("err").textContent="";$("dl").style.display=cells[i].n?"block":"none";setDrop(tmpImg);$("ov").style.display="block"}
+function closeSheet(){$("ov").style.display="none";sel=-1}
+function save(){
+ var v=$("nm").value.trim();
+ if(!v){$("err").textContent="Sila taip nama rakan sekerja.";return}
+ var me=norm($("me").value);if(me&&norm(v)===me){$("err").textContent="Itu nama anda. Cari rakan sekerja lain.";return}
+ var used=cells.filter(function(c,i){return i!==sel&&norm(c.n)===norm(v)}).length;
+ if(used>=2){$("err").textContent=v+" sudah digunakan 2 kali. Cari rakan lain.";return}
+ cells[sel].n=v;cells[sel].img=tmpImg;closeSheet();render()}
+function pick(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var im=new Image();im.onload=function(){var m=420,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);tmpImg=c.toDataURL("image/jpeg",.7);setDrop(tmpImg)};im.src=r.result};
+ r.readAsDataURL(f);e.target.value=""}
+$("f1").onchange=pick;$("f2").onchange=pick;
+$("sv").onclick=save;$("nm").onkeydown=function(e){if(e.key==="Enter")save()};
+$("dl").onclick=function(){cells[sel].n="";cells[sel].img="";closeSheet();render()};
+$("cl").onclick=closeSheet;$("ov").onclick=function(e){if(e.target===this)closeSheet()};
+$("rb").onclick=function(){$("ro").style.display="block"};$("rc").onclick=function(){$("ro").style.display="none"};
+$("ro").onclick=function(e){if(e.target===this)this.style.display="none"};
+$("reset").onclick=function(){$("cf").style.display="block"};$("no").onclick=function(){$("cf").style.display="none"};
+$("yes").onclick=function(){$("cf").style.display="none";newCard()};
+newCard();
+</script>
+</body>
+</html>
